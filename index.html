@@ -292,6 +292,6 @@
 <script src="js/main.js?v=38"></script>
 <script src="js/fullpage.js?v=2"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "910bfb6fde5c418c96e5a81d799a184f"}'></script><!-- End Cloudflare Web Analytics -->
-<script>(function(){try{var q=new URLSearchParams(location.search);if(q.get('self')==='1'){localStorage.setItem('dfy_self','1');}if(localStorage.getItem('dfy_self')==='1')return;fetch('https://site-analytics.wokgame.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,ref:document.referrer}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
+<script>(function(){try{if(navigator.webdriver)return;var q=new URLSearchParams(location.search);if(q.get('self')==='1'){localStorage.setItem('dfy_self','1');}if(localStorage.getItem('dfy_self')==='1')return;fetch('https://site-analytics.wokgame.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,ref:document.referrer}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
 </body>
 </html>
