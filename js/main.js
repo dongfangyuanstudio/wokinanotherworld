@@ -4,9 +4,10 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 截图按语言分目录（img/shots/<zh|en|ja>/），取自三语实机预告同一时间点，界面文字跟随网站语言
+  // 截图按语言分目录（img/shots/<zh|en|ja>/），取自三语实机录像同一时间点，界面文字跟随网站语言
+  var MEDIA_V = 2;   // 更换截图、玩法短片、预告封面后 +1，避免浏览器用缓存里的旧图
   var SHOTS = ['01-lava', '02-isles', '03-forest-ult', '04-guild', '05-diner', '06-perfect-fry', '07-new-recipe', '08-rainbow', '09-recipe-book', '10-smithy'];
-  function shotSrc(i) { return 'img/shots/' + lang + '/' + SHOTS[i] + '.webp'; }
+  function shotSrc(i) { return 'img/shots/' + lang + '/' + SHOTS[i] + '.webp?v=' + MEDIA_V; }
   // 预告与 PV 优先播 Steam 商店页同款高清流（1080p 自适应，不占本站空间）；连不上 Steam 时回退到本地 mp4。
   // Steam 上重新上传视频后，这里的地址会变，需要按 store.steampowered.com/api/appdetails?appids=5411840 更新。
   var STEAM_CDN = 'https://video.akamai.steamstatic.com/store_trailers/5411840/';
@@ -23,12 +24,12 @@
     trailer: {
       langs: ['zh', 'en', 'ja'],
       hls: {
-        zh: STEAM_CDN + '878325871/a41eeacdd519ad6b0cb9e3dc99f5ed23f4d7a7fa/1795178310/hls_264_master.m3u8?t=1795178646',
-        en: STEAM_CDN + '310006997/bd0661b591766bdd7266ce9e91db543e7b8eca88/1795178339/hls_264_master.m3u8?t=1795178648',
-        ja: STEAM_CDN + '826206885/a6eff1e4c9320d1844d393f8a75d9899c659ca63/1795178310/hls_264_master.m3u8?t=1795178647'
+        zh: STEAM_CDN + '777741909/379ba885ee9bbb887d5f06940dd4448c067d284c/1798003017/hls_264_master.m3u8?t=1798004861',
+        en: STEAM_CDN + '1377837543/ddba75a275fadd9a913de5efd3276eb043c05d64/1798004426/hls_264_master.m3u8?t=1798004862',
+        ja: STEAM_CDN + '507992500/ca51e05a9150dd966c06b8ea06d187dc6559c481/1798004426/hls_264_master.m3u8?t=1798004861'
       },
-      mp4: { zh: 'video/trailer-zh.mp4', en: 'video/trailer-en.mp4', ja: 'video/trailer-ja.mp4' },
-      poster: function (l) { return 'img/ui/poster-trailer-' + l + '.webp'; }
+      mp4: { zh: 'video/trailer-zh.mp4?v=2', en: 'video/trailer-en.mp4?v=2', ja: 'video/trailer-ja.mp4?v=2' },
+      poster: function (l) { return 'img/ui/poster-trailer-' + l + '.webp?v=' + MEDIA_V; }
     }
   };
 
@@ -68,6 +69,48 @@
     var m = document.getElementById('bizMail'); if (!m) return;
     var addr = m.getAttribute('data-u') + '@' + m.getAttribute('data-d');
     m.href = 'mailto:' + addr; m.textContent = addr;
+  })();
+
+  /* ---------------- contact form ---------------- */
+  (function () {
+    var form = $('#contactForm'); if (!form) return;
+    var btn = form.querySelector('button'), label = $('#contactBtn'), status = $('#contactStatus'), mail = $('#contactMail');
+    var bm = $('#bizMail'), addr = bm.getAttribute('data-u') + '@' + bm.getAttribute('data-d');
+    // 写回 data-i18n，切换语言时提示文字也会跟着换
+    function say(el, key) {
+      if (key) { el.setAttribute('data-i18n', key); el.textContent = T[key]; }
+      else { el.removeAttribute('data-i18n'); el.textContent = ''; }
+    }
+    function result(key) {
+      say(status, key); status.parentNode.classList.toggle('bad', !!key && key !== 'contact.ok');
+      mail.hidden = key !== 'contact.fail';
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+      var data = { lang: lang };
+      ['name', 'email', 'message', 'website'].forEach(function (k) { data[k] = form.elements[k].value; });
+      btn.disabled = true; say(label, 'contact.sending'); result('');
+      var ctl = new AbortController(), timer = setTimeout(function () { ctl.abort(); }, 15000);
+      fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal })
+        .then(function (r) {
+          if (r.ok) { form.reset(); result('contact.ok'); }
+          else if (r.status === 429) result('contact.many');
+          else throw new Error(r.status);
+        })
+        .catch(function () {
+          // 发不出去时给一个带好正文的邮件链接，访客不用重写
+          mail.textContent = addr; mail.href = 'mailto:' + addr + '?body=' + encodeURIComponent(data.message.slice(0, 1500));
+          result('contact.fail');
+        })
+        .then(function () { clearTimeout(timer); btn.disabled = false; say(label, 'contact.send'); });
+    });
+    // 整屏翻页时：表单里的按键不翻页；留言框自己能滚动时，滚轮和触摸留给它
+    form.addEventListener('keydown', function (e) { e.stopPropagation(); });
+    var ta = form.elements.message;
+    ['wheel', 'touchstart', 'touchmove', 'touchend'].forEach(function (t) {
+      ta.addEventListener(t, function (e) { if (ta.scrollHeight > ta.clientHeight + 1) e.stopPropagation(); }, { passive: true });
+    });
   })();
 
   /* ---------------- share ---------------- */
@@ -128,7 +171,7 @@
         links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'story', 'characters', 'gameplay', 'media'].forEach(function (id) { secObs.observe(document.getElementById(id)); });
+    ['home', 'story', 'characters', 'gameplay', 'media', 'contact'].forEach(function (id) { secObs.observe(document.getElementById(id)); });
 
     var revObs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
@@ -147,9 +190,10 @@
     $$('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  var ANIM_V = 7;   // 重新导出角色动画后 +1，避免浏览器用缓存里的旧视频
-  // 角色透明动画尺寸 id → [宽, 高]，由 anim/key_anim*.sh 的裁切尺寸填写
-  var ANIM_DIMS = { milia: [498, 866], chef: [614, 606], aethra: [488, 942], tita: [416, 1136], nora: [644, 738], leo: [568, 754], goblin: [710, 1108], 'nora-alt': [720, 888] };
+  var ANIM_V = 8;   // 重新导出角色动画后 +1，避免浏览器用缓存里的旧视频
+  // 角色透明动画尺寸 id → [宽, 高]，由 anim/key_anim*.sh 的裁切尺寸填写；不在表里的角色显示静态立绘
+  // （艾瑟拉 / 诺拉 / 雷欧 2026-12-23 换了新立绘，还没有新动画）
+  var ANIM_DIMS = { milia: [498, 866], chef: [614, 606], tita: [416, 1136], goblin: [710, 1108] };
   var animExt = (function () {
     var v = document.createElement('video');
     var apple = /Apple/.test(navigator.vendor || '');
@@ -383,7 +427,7 @@
       b.className = 'char-thumb' + (i === charIndex ? ' on' : '');
       b.setAttribute('role', 'tab');
       b.style.setProperty('--cc', CC[c.id] || '#4f9a3a');
-      b.innerHTML = '<i><img src="img/chars/avatar-' + c.id + '.webp" alt="" loading="lazy"></i><span>' + c.name + '</span>';
+      b.innerHTML = '<i><img src="img/chars/avatar-' + c.id + '.webp?v=' + ANIM_V + '" alt="" loading="lazy"></i><span>' + c.name + '</span>';
       b.addEventListener('click', function () { pickChar(i); });
       rail.appendChild(b);
     });
@@ -442,7 +486,7 @@
   }
   function loadPlay() {
     var p = T.play[playIndex], v = $('#playVideo');
-    var src = 'video/play-' + p.id + '-' + lang + '.mp4';
+    var src = 'video/play-' + p.id + '-' + lang + '.mp4?v=' + MEDIA_V;
     if (v.getAttribute('src') === src) return;
     v.classList.add('fade');
     setTimeout(function () {

@@ -260,7 +260,7 @@ html[lang="en"] .char-name { letter-spacing: 0; }
 
 /* ---------- CTA ---------- */
 .cta { text-align: center; padding: clamp(110px, 14vw, 180px) 0; }
-.cta-bg { position: absolute; inset: 0; background: url(../img/ui/kv-group.webp) center 60%/cover; }
+.cta-bg { position: absolute; inset: 0; background: url(../img/ui/kv-steam.webp) center 60%/cover; }
 .cta-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 50%, rgba(11,26,17,.62), rgba(11,26,17,.92)), linear-gradient(180deg, var(--ink-3), transparent 25%, transparent 75%, var(--ink)); }
 .cta-inner { display: flex; flex-direction: column; align-items: center; }
 .cta-inner .eyebrow::after { content: ""; width: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 2px; }
@@ -798,10 +798,28 @@ html.fp .chars .char-stage { transition: transform 1s .15s var(--ease), opacity 
   .hero .run-nora { --x: 85% !important; --h: 31% !important; --b: 40% !important; }
   .hero .run-monsters { --x: 72% !important; --h: 11% !important; --b: 83% !important; }
 }
-/* 顾大厨是半身像：底边渐隐，不显得像被截断；诺拉施法的光点偶尔飞到画面边上，左右边缘柔和淡出 */
+/* 顾大厨是半身像：底边渐隐，不显得像被截断 */
 .char-stage[data-key="chef"] .char-img, .char-stage[data-key="chef"] .char-vid {
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%); mask-image: linear-gradient(180deg, #000 72%, transparent 98%); }
-.char-stage[data-key="nora-alt"] .char-vid {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
 /* 星空马的尾巴尖偶尔碰到图层右边：右缘柔和淡出 */
 .run-monsters { -webkit-mask-image: linear-gradient(90deg, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, #000 94%, transparent 100%); }
+
+/* ---------- 联系表单 ---------- */
+.contact { background: radial-gradient(80% 60% at 85% 10%, rgba(143, 211, 106, .25), transparent 70%), linear-gradient(180deg, var(--paper), var(--paper-2)); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.contact-p { margin-top: 18px; max-width: 30em; color: var(--muted); }
+.contact-form { position: relative; display: grid; gap: 16px; padding: clamp(20px, 3vw, 36px); border-radius: 18px; background: rgba(255, 255, 255, .72); border: 1px solid rgba(79, 154, 58, .25); box-shadow: 0 14px 40px rgba(60, 90, 40, .1); }
+.contact-form label > span { display: block; margin-bottom: 4px; font-size: .9rem; font-weight: 700; }
+.contact-form input, .contact-form textarea { display: block; width: 100%; padding: 11px 14px; font: inherit; color: var(--text); background: #fff; border: 1px solid #83917a; border-radius: 10px; }
+.contact-form textarea { resize: none; line-height: 1.6; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 3px solid rgba(79, 154, 58, .3); border-color: #3f8a2e; }
+.contact-form .btn { justify-self: start; min-width: 180px; }
+.contact-form .btn:disabled { opacity: .6; cursor: default; transform: none; }
+.contact-form .contact-hp { position: absolute; left: -9999px; }
+.contact-status { min-height: 1.75em; font-size: .92rem; font-weight: 600; color: #2f6b2a; }
+.contact-status.bad { color: #b3301f; }
+.contact-status a { text-decoration: underline; word-break: break-all; }
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-form .btn { justify-self: stretch; }
+}
