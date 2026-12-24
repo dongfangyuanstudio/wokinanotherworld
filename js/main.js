@@ -202,134 +202,7 @@
     return null;
   })();
 
-  /* ---------------- hero：第 20 层奔跑群像（分层透明动画 + 背景循环 + 场景粒子） ---------------- */
-  // 构图照旧版主视觉 hero/source/kv-run-c.jpg：米莉亚骑彩虹咩咩居中，小绿左前，诺拉右后，三只魔物在右上追。
-  // 每个图层是 Flow 首尾同帧生成的原地奔跑循环（anim/hero_key.sh 抠成透明），背景是同一张图去掉角色后的微风循环。
-  // x = 图层水平中心（占首屏宽 %），h = 图层高度（占首屏高 %），b = 底边离首屏底部（%），d = 视差深度，dust = 脚下扬尘点（相对图层的 [x%, y%]）
-  var HERO_V = 2;
-  // 2026-12-03 用户要求换回第一版：整张画面的奔跑循环视频（video/hero-1080/720.mp4），不再叠分层角色和粒子。
-  // 分层版素材备份在 anim/old-hero-v4/，要恢复就把图层表填回来。
-  var LAYERS = [];
-  var heroBtn = $('#heroSound'), heroVids = [];
-  (function buildHero() {
-    var box = $('#heroCast'); if (!box) return;
-    // 背景循环：海报图先行，load 后再拉视频
-    var bg = $('#heroBgVid');
-    LAYERS.forEach(function (c, i) {
-      var el = document.createElement(animExt && !reduceMotion ? 'video' : 'img');
-      el.className = 'run run-' + c.id;
-      el.style.cssText = '--x:' + c.x + '%;--h:' + c.h + '%;--b:' + c.b + '%;--z:' + c.z + ';--d:' + c.d + ';--i:' + i + ';aspect-ratio:' + c.w + '/' + c.hh;
-      var base = 'video/hero/' + c.id;
-      if (el.tagName === 'VIDEO') {
-        el.muted = true; el.loop = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.preload = 'none';
-        el.poster = base + '-poster.webp?v=' + HERO_V;
-        el.setAttribute('data-src', base + '.' + animExt + '?v=' + HERO_V);
-        heroVids.push(el);
-      } else {
-        el.src = base + '-poster.webp?v=' + HERO_V; el.alt = '';
-      }
-      c.el = el;
-      box.appendChild(el);
-    });
-    if (bg) heroVids.unshift(bg);
-    requestAnimationFrame(function () { $('#home').classList.add('cast-in'); });
-  })();
-  function heroBgSrc(v) {
-    var w = Math.max(screen.width, screen.height) * Math.min(window.devicePixelRatio || 1, 2);
-    var small = window.matchMedia('(max-width: 860px)').matches && w < 2000;
-    var conn = navigator.connection;
-    if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) small = true;
-    return v.getAttribute(small ? 'data-sd' : 'data-hd');
-  }
-  function srcOf(v) { return v.id === 'heroBgVid' ? heroBgSrc(v) : v.getAttribute('data-src'); }
-  function startHero() {
-    if (reduceMotion || !heroVids.length) { heroBtn.classList.add('paused'); return; }
-    heroVids.forEach(function (v, i) {
-      if (getComputedStyle(v).display === 'none') return;
-      v.src = srcOf(v);
-      // 错开起始时间，几个角色的步伐不同步，更像真的在跑
-      if (i) v.addEventListener('loadedmetadata', function () { try { v.currentTime = (i * 1.9) % (v.duration || 8); } catch (e) {} }, { once: true });
-      v.addEventListener('playing', function () { v.classList.add('ready'); }, { once: true });
-      v.play().catch(function () {});
-    });
-  }
-  if (document.readyState === 'complete') setTimeout(startHero, 200);
-  else window.addEventListener('load', function () { setTimeout(startHero, 200); });
-  function visibleVids() { return heroVids.filter(function (v) { return getComputedStyle(v).display !== 'none'; }); }
-
-  // 场景点缀：飘落花瓣、浮动光点、贴地掠过的速度光条、奔跑脚下的扬尘
-  (function heroFx() {
-    var c = $('#heroFx'), hero = $('#home'); if (!c || reduceMotion) return;
-    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, parts = [], running = true, last = 0;
-    function size() { W = c.clientWidth; H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size(); window.addEventListener('resize', size);
-    var R = Math.random;
-    function petal(init) {
-      var pink = R() < .65;
-      return { k: 'petal', x: init ? R() * W : -20 - R() * W * .3, y: init ? R() * H : R() * H * .7 - H * .1, s: 5 + R() * 6, vx: 30 + R() * 45, vy: 8 + R() * 18,
-        a: R() * 6.28, va: (R() - .5) * 2.4, sw: R() * 6.28, col: pink ? 'rgba(255,170,190,' : 'rgba(150,210,110,', o: .55 + R() * .4 };
-    }
-    function mote(init) { return { k: 'mote', x: R() * W, y: init ? R() * H : H + 10, r: .8 + R() * 1.8, vy: -(6 + R() * 14), vx: (R() - .3) * 8, tw: R() * 6.28, o: .35 + R() * .5 }; }
-    function streak() { return { k: 'streak', x: -200 - R() * W * .5, y: H * (.62 + R() * .36), len: 80 + R() * 160, vx: 700 + R() * 600, o: .08 + R() * .14 }; }
-    for (var i = 0; i < 22; i++) parts.push(petal(true));
-    for (i = 0; i < 34; i++) parts.push(mote(true));
-    for (i = 0; i < 7; i++) parts.push(streak());
-    function dust(x, y, sc) {
-      parts.push({ k: 'dust', x: x, y: y, r: (6 + R() * 10) * sc, vx: (60 + R() * 80) * sc, vy: -(10 + R() * 25) * sc, life: 0, max: .9 + R() * .7 });
-    }
-    var dustT = 0;
-    function emitDust(dt) {
-      dustT += dt; if (dustT < .07) return; dustT = 0;
-      var hr = hero.getBoundingClientRect();
-      LAYERS.forEach(function (L) {
-        if (!L.el || getComputedStyle(L.el).display === 'none') return;
-        var r = L.el.getBoundingClientRect(), sc = Math.max(.4, r.height / 700);
-        L.dust.forEach(function (p) { if (R() < .45) dust(r.left - hr.left + r.width * p[0] + (R() - .5) * 20, r.top - hr.top + r.height * p[1], sc); });
-      });
-    }
-    function frame(t) {
-      if (!running) return;
-      var dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-      ctx.clearRect(0, 0, W, H);
-      emitDust(dt);
-      for (var i = parts.length - 1; i >= 0; i--) {
-        var p = parts[i];
-        if (p.k === 'petal') {
-          p.sw += dt * 2; p.a += p.va * dt; p.x += (p.vx + Math.sin(p.sw) * 20) * dt; p.y += (p.vy + Math.cos(p.sw * .7) * 10) * dt;
-          if (p.x > W + 30 || p.y > H + 30) { parts[i] = petal(false); continue; }
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(1, .55 + .45 * Math.sin(p.sw * 1.3));
-          ctx.fillStyle = p.col + p.o + ')'; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 6.283); ctx.fill(); ctx.restore();
-        } else if (p.k === 'mote') {
-          p.tw += dt * 3; p.x += p.vx * dt; p.y += p.vy * dt;
-          if (p.y < -10) { parts[i] = mote(false); continue; }
-          var o = p.o * (.6 + .4 * Math.sin(p.tw));
-          ctx.fillStyle = 'rgba(255,240,180,' + o + ')'; ctx.shadowColor = 'rgba(255,230,150,.9)'; ctx.shadowBlur = 8;
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
-        } else if (p.k === 'streak') {
-          p.x += p.vx * dt;
-          if (p.x - p.len > W) { parts[i] = streak(); continue; }
-          var g = ctx.createLinearGradient(p.x - p.len, 0, p.x, 0);
-          g.addColorStop(0, 'rgba(255,255,230,0)'); g.addColorStop(1, 'rgba(255,255,230,' + p.o + ')');
-          ctx.strokeStyle = g; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p.x - p.len, p.y); ctx.lineTo(p.x, p.y); ctx.stroke();
-        } else {
-          p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .97; p.r += 18 * dt;
-          if (p.life > p.max) { parts.splice(i, 1); continue; }
-          var k = 1 - p.life / p.max, gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-          gr.addColorStop(0, 'rgba(225,205,160,' + (.32 * k) + ')'); gr.addColorStop(1, 'rgba(225,205,160,0)');
-          ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-    new IntersectionObserver(function (es) { var vis = es[0].isIntersecting; if (vis && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } running = vis; }).observe(hero);
-  })();
-  heroBtn.addEventListener('click', function () {
-    var vs = visibleVids(); if (!vs.length) return;
-    var paused = vs[0].paused || !vs[0].getAttribute('src');
-    if (paused) { vs.forEach(function (v) { if (!v.getAttribute('src')) v.src = srcOf(v); v.play().catch(function () {}); }); heroBtn.classList.remove('paused'); }
-    else { vs.forEach(function (v) { v.pause(); }); heroBtn.classList.add('paused'); }
-  });
+  /* ---------------- hero：静态主视觉 img/ui/kv-hero.webp（样式见 css 末尾「首屏 v5」） ---------------- */
   // 鼠标视差：背景往反方向轻移，角色按远近层次移动
   (function parallax() {
     var hero = $('#home'); if (!hero || reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
@@ -535,7 +408,7 @@
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
 
   /* ---------------- video modal ---------------- */
-  var modal = $('#modal'), mv = $('#modalVideo'), hv = $('#heroBgVid'), hls = null, playToken = 0, hlsLib = null;
+  var modal = $('#modal'), mv = $('#modalVideo'), hls = null, playToken = 0, hlsLib = null;
   function loadHlsLib() {
     if (hlsLib) return hlsLib;
     hlsLib = new Promise(function (ok, fail) {
@@ -603,7 +476,6 @@
     $$('button', box).forEach(function (b) { b.addEventListener('click', function () { playModal(key, b.getAttribute('data-vl')); }); });
   }
   function openModal(key) {
-    if (!hv.paused) { hv.pause(); hv.dataset.resume = '1'; }
     modal.hidden = false; document.body.style.overflow = 'hidden';
     playModal(key, lang === 'ja' && key === 'pv' ? 'en' : lang);
   }
@@ -611,7 +483,6 @@
     mv.onerror = null;
     stopModalVideo();
     modal.hidden = true; document.body.style.overflow = '';
-    if (hv.dataset.resume) { delete hv.dataset.resume; hv.play().catch(function () {}); }
   }
   $$('[data-play]').forEach(function (b) { b.addEventListener('click', function () { openModal(b.getAttribute('data-play')); }); });
   $('#modalX').addEventListener('click', closeModal);

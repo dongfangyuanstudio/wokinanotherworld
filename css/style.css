@@ -260,7 +260,7 @@ html[lang="en"] .char-name { letter-spacing: 0; }
 
 /* ---------- CTA ---------- */
 .cta { text-align: center; padding: clamp(110px, 14vw, 180px) 0; }
-.cta-bg { position: absolute; inset: 0; background: url(../img/ui/kv-steam.webp) center 60%/cover; }
+.cta-bg { position: absolute; inset: 0; background: url(../img/ui/kv-steam.webp?v=2) center 60%/cover; }
 .cta-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 50%, rgba(11,26,17,.62), rgba(11,26,17,.92)), linear-gradient(180deg, var(--ink-3), transparent 25%, transparent 75%, var(--ink)); }
 .cta-inner { display: flex; flex-direction: column; align-items: center; }
 .cta-inner .eyebrow::after { content: ""; width: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 2px; }
@@ -823,3 +823,9 @@ html.fp .chars .char-stage { transition: transform 1s .15s var(--ease), opacity 
   .contact-grid { grid-template-columns: 1fr; }
   .contact-form .btn { justify-self: stretch; }
 }
+
+/* =====================================================================
+   首屏 v5：静态主视觉（与 Steam 主图同一套），人物在右，Logo 左上
+   ===================================================================== */
+.hero-media { background: #1a1420 url(../img/ui/kv-hero.webp) center 30% / cover no-repeat; }
+@media (max-width: 860px) { .hero-media { background-position: 86% 30%; } }

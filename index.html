@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/ui/favicon.png">
 <link rel="apple-touch-icon" href="img/ui/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/ui/hero-poster.webp">
-<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="preload" as="image" href="img/ui/kv-hero.webp">
+<link rel="stylesheet" href="css/style.css?v=35">
 </head>
 <body>
 
@@ -59,10 +59,7 @@
 <main>
 <!-- ===== Hero ===== -->
 <section class="hero" id="home">
-  <div class="hero-media" id="heroBg">
-    <video id="heroBgVid" muted loop playsinline preload="none" data-hd="video/hero-1080.mp4" data-sd="video/hero-720.mp4"></video>
-  </div>
-  <div class="hero-cast" id="heroCast" aria-hidden="true"></div>
+  <div class="hero-media" id="heroBg"></div>
   <div class="hero-shade"></div>
 
   <div class="hero-brand">
@@ -87,7 +84,6 @@
       <li><b data-i18n="meta.platform">平台</b><span>Steam · Windows</span></li>
     </ul>
   </div>
-  <button class="hero-sound" id="heroSound" aria-label="Pause" title="Pause"><span></span><span></span><span></span></button>
   <a class="scroll-hint" href="#characters" aria-label="Scroll"><i></i></a>
 </section>
 
@@ -309,7 +305,7 @@
 </svg>
 
 <script src="js/i18n.js?v=10"></script>
-<script src="js/main.js?v=39"></script>
+<script src="js/main.js?v=40"></script>
 <script src="js/fullpage.js?v=2"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "910bfb6fde5c418c96e5a81d799a184f"}'></script><!-- End Cloudflare Web Analytics -->
 <script>(function(){try{if(navigator.webdriver)return;var q=new URLSearchParams(location.search);if(q.get('self')==='1'){localStorage.setItem('dfy_self','1');}if(localStorage.getItem('dfy_self')==='1')return;fetch('https://site-analytics.wokgame.workers.dev/hit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,ref:document.referrer}),keepalive:true}).catch(function(){});}catch(e){}})();</script>
