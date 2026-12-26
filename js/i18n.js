@@ -190,11 +190,11 @@ window.I18N = {
 
   ja: {
     htmlLang: 'ja',
-    docTitle: '爆炒異世界！猫娘シェフのオヤジ魂 | 公式サイト',
+    docTitle: '爆炒め異世界！猫娘シェフのオヤジ魂 | 公式サイト',
     docDesc: '見下ろし型アクション×食堂経営。短気な中華の料理長が、目覚めたら異世界の猫娘に！ダンジョンで魔物を斬って食材を集め、食堂では自ら鍋を振る。',
     logo: 'img/ui/logo-en.webp',
-    logoAlt: '爆炒異世界！猫娘シェフのオヤジ魂',
-    brand: '爆炒異世界！',
+    logoAlt: '爆炒め異世界！猫娘シェフのオヤジ魂',
+    brand: '爆炒め異世界！',
     'nav.home': 'トップ', 'nav.story': '世界観', 'nav.chars': 'キャラクター', 'nav.play': 'ゲーム', 'nav.media': 'ムービー',
     'hero.tag': '見た目はふわふわ猫娘、中身は頑固な料理長',
     'hero.sub': '見下ろし型アクション × 食堂経営 ｜ ダンジョンで魔物食材を集めて、食堂で鍋を振れ',
@@ -220,7 +220,7 @@ window.I18N = {
     'media.pvKind': 'THEME SONG PV', 'media.pvTitle': '主題歌 PV「はらぺこランプ」',
     'media.trKind': 'GAMEPLAY TRAILER', 'media.trTitle': 'ゲームプレイトレーラー',
     'media.shots': 'スクリーンショット',
-    'foot.biz': 'ビジネス・メディアのお問い合わせ', 'share.btn': 'シェア', 'share.copy': 'リンクをコピー', 'share.copied': 'コピーしました', 'share.weibo': 'Weibo', 'share.text': '爆炒異世界！ 猫娘シェフの中身はおじさん —— 中華料理 × ダンジョン。Steamでウィッシュリスト受付中',
+    'foot.biz': 'ビジネス・メディアのお問い合わせ', 'share.btn': 'シェア', 'share.copy': 'リンクをコピー', 'share.copied': 'コピーしました', 'share.weibo': 'Weibo', 'share.text': '爆炒め異世界！ 猫娘シェフの中身はおじさん —— 中華料理 × ダンジョン。Steamでウィッシュリスト受付中',
     'cta.eyebrow': 'STEAM · ウィッシュリスト受付中',
     'cta.title': '今夜の食堂に、<br>あなたの席を空けておきます',
     'cta.p': 'ウィッシュリストに登録すると、発売時にお知らせが届きます。無料体験版は Steam で配信中。第5層の巨竜まで遊べます。',
