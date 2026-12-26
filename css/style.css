@@ -855,3 +855,25 @@ html.fp .chars .char-stage { transition: transform 1s .15s var(--ease), opacity 
   .nav:lang(ja) .btn-steam { width: 38px; padding: 0; justify-content: center; }
   .nav:lang(ja) .btn-steam span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+
+/* ---------- 英文导航：同样分档收紧，始终保持一行、不超出屏幕 ---------- */
+@media (min-width: 861px) {
+  .nav:lang(en) :is(.nav-brand span, .nav-links a, .share-btn, .btn-steam) { white-space: nowrap; }
+  .nav:lang(en) :is(.nav-brand, .nav-links, .nav-tools, .nav-tools > *) { flex-shrink: 0; }
+}
+@media (min-width: 861px) and (max-width: 1300px) {
+  .nav:lang(en) { gap: 20px; }
+  .nav:lang(en) .nav-links { margin-left: 0; }
+  .nav:lang(en) .nav-links a { padding: 8px 10px; letter-spacing: .02em; }
+  .nav:lang(en) .share-btn { width: 38px; padding: 0; justify-content: center; }
+  .nav:lang(en) .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 861px) and (max-width: 1150px) {
+  .nav:lang(en) .nav-brand span { display: none; }
+}
+@media (min-width: 861px) and (max-width: 960px) {
+  .nav:lang(en) { gap: 14px; padding: 0 20px; }
+  .nav:lang(en) .nav-links { gap: 2px; }
+  .nav:lang(en) .nav-links a { padding: 8px 7px; font-size: .88rem; letter-spacing: 0; }
+  .nav:lang(en) .nav-tools { gap: 10px; }
+}
