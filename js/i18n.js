@@ -192,7 +192,7 @@ window.I18N = {
     htmlLang: 'ja',
     docTitle: '爆炒め異世界！猫娘シェフのオヤジ魂 | 公式サイト',
     docDesc: '見下ろし型アクション×食堂経営。短気な中華の料理長が、目覚めたら異世界の猫娘に！ダンジョンで魔物を斬って食材を集め、食堂では自ら鍋を振る。',
-    logo: 'img/ui/logo-en.webp',
+    logo: 'img/ui/logo-ja.webp',
     logoAlt: '爆炒め異世界！猫娘シェフのオヤジ魂',
     brand: '爆炒め異世界！',
     'nav.home': 'トップ', 'nav.story': '世界観', 'nav.chars': 'キャラクター', 'nav.play': 'ゲーム', 'nav.media': 'ムービー',
