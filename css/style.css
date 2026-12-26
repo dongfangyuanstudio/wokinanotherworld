@@ -829,3 +829,29 @@ html.fp .chars .char-stage { transition: transform 1s .15s var(--ease), opacity 
    ===================================================================== */
 .hero-media { background: #1a1420 url(../img/ui/kv-hero.webp) center 30% / cover no-repeat; }
 @media (max-width: 860px) { .hero-media { background-position: 86% 30%; } }
+
+/* ---------- 日文导航：文字比中文长，窄窗口分档收紧，始终保持一行 ---------- */
+@media (min-width: 861px) {
+  .nav:lang(ja) :is(.nav-brand span, .nav-links a, .share-btn, .btn-steam) { white-space: nowrap; }
+  .nav:lang(ja) :is(.nav-brand, .nav-links, .nav-tools, .nav-tools > *) { flex-shrink: 0; }
+}
+@media (min-width: 861px) and (max-width: 1360px) {
+  .nav:lang(ja) { gap: 20px; }
+  .nav:lang(ja) .nav-links { margin-left: 0; }
+  .nav:lang(ja) .nav-links a { padding: 8px 10px; letter-spacing: .02em; }
+  .nav:lang(ja) .share-btn { width: 38px; padding: 0; justify-content: center; }
+  .nav:lang(ja) .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 861px) and (max-width: 1190px) {
+  .nav:lang(ja) .nav-brand span { display: none; }
+}
+@media (min-width: 861px) and (max-width: 1040px) {
+  .nav:lang(ja) { gap: 14px; padding: 0 20px; }
+  .nav:lang(ja) .nav-links { gap: 2px; }
+  .nav:lang(ja) .nav-links a { padding: 8px 7px; font-size: .88rem; letter-spacing: 0; }
+  .nav:lang(ja) .nav-tools { gap: 10px; }
+}
+@media (min-width: 861px) and (max-width: 930px) {
+  .nav:lang(ja) .btn-steam { width: 38px; padding: 0; justify-content: center; }
+  .nav:lang(ja) .btn-steam span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
