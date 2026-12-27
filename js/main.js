@@ -5,30 +5,21 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 截图按语言分目录（img/shots/<zh|en|ja>/），取自三语实机录像同一时间点，界面文字跟随网站语言
-  var MEDIA_V = 2;   // 更换截图、玩法短片、预告封面后 +1，避免浏览器用缓存里的旧图
+  var MEDIA_V = 3;   // 更换截图、玩法短片、预告封面后 +1，避免浏览器用缓存里的旧图
   var SHOTS = ['01-lava', '02-isles', '03-forest-ult', '04-guild', '05-diner', '06-perfect-fry', '07-new-recipe', '08-rainbow', '09-recipe-book', '10-smithy'];
   function shotSrc(i) { return 'img/shots/' + lang + '/' + SHOTS[i] + '.webp?v=' + MEDIA_V; }
-  // 预告与 PV 优先播 Steam 商店页同款高清流（1080p 自适应，不占本站空间）；连不上 Steam 时回退到本地 mp4。
+  // 预告优先播 Steam 商店页同款高清流（1080p 自适应，不占本站空间）；连不上 Steam 时回退到本地 mp4。
   // Steam 上重新上传视频后，这里的地址会变，需要按 store.steampowered.com/api/appdetails?appids=5411840 更新。
   var STEAM_CDN = 'https://video.akamai.steamstatic.com/store_trailers/5411840/';
   var VIDEOS = {
-    pv: {
-      langs: ['zh', 'en'],
-      hls: {
-        zh: STEAM_CDN + '295901825/c83835a683df6b019bd0963b50da886c8b5223a4/1794452184/hls_264_master.m3u8?t=1794452717',
-        en: STEAM_CDN + '999107862/86c91622d40e19e4ab38bff1f109860c48536439/1794451973/hls_264_master.m3u8?t=1794452718'
-      },
-      mp4: { zh: 'video/pv-zh.mp4', en: 'video/pv-en.mp4' },
-      poster: function () { return 'img/ui/poster-pv.webp'; }
-    },
     trailer: {
       langs: ['zh', 'en', 'ja'],
       hls: {
-        zh: STEAM_CDN + '777741909/379ba885ee9bbb887d5f06940dd4448c067d284c/1798003017/hls_264_master.m3u8?t=1798004861',
-        en: STEAM_CDN + '1377837543/ddba75a275fadd9a913de5efd3276eb043c05d64/1798004426/hls_264_master.m3u8?t=1798004862',
-        ja: STEAM_CDN + '507992500/ca51e05a9150dd966c06b8ea06d187dc6559c481/1798004426/hls_264_master.m3u8?t=1798004861'
+        zh: STEAM_CDN + '783979205/60c21167b782763cf131c5fa870b61e73100dca0/1798286431/hls_264_master.m3u8?t=1798287139',
+        en: STEAM_CDN + '683924833/a53ec032a13149ddbef14f111caf6a1adc24387a/1798286431/hls_264_master.m3u8?t=1798287142',
+        ja: STEAM_CDN + '2129659450/420ac09376e362566d33dcafbb5b5209c5a9e1ba/1798286492/hls_264_master.m3u8?t=1798287141'
       },
-      mp4: { zh: 'video/trailer-zh.mp4?v=2', en: 'video/trailer-en.mp4?v=2', ja: 'video/trailer-ja.mp4?v=2' },
+      mp4: { zh: 'video/trailer-zh.mp4?v=3', en: 'video/trailer-en.mp4?v=3', ja: 'video/trailer-ja.mp4?v=3' },
       poster: function (l) { return 'img/ui/poster-trailer-' + l + '.webp?v=' + MEDIA_V; }
     }
   };
@@ -472,12 +463,12 @@
     var box = $('#modalLangs');
     box.innerHTML = v.langs.map(function (x) {
       return '<button data-vl="' + x + '" class="' + (x === l ? 'on' : '') + '">' + T.videoLangs[x] + '</button>';
-    }).join('') + (key === 'pv' ? '<small>' + T.pvNote + '</small>' : '');
+    }).join('');
     $$('button', box).forEach(function (b) { b.addEventListener('click', function () { playModal(key, b.getAttribute('data-vl')); }); });
   }
   function openModal(key) {
     modal.hidden = false; document.body.style.overflow = 'hidden';
-    playModal(key, lang === 'ja' && key === 'pv' ? 'en' : lang);
+    playModal(key, lang);
   }
   function closeModal() {
     mv.onerror = null;
