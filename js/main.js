@@ -162,7 +162,7 @@
         links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['home', 'story', 'characters', 'gameplay', 'media', 'contact'].forEach(function (id) { secObs.observe(document.getElementById(id)); });
+    ['home', 'story', 'characters', 'gameplay', 'media', 'partners', 'contact'].forEach(function (id) { secObs.observe(document.getElementById(id)); });
 
     var revObs = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });

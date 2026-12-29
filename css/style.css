@@ -830,28 +830,38 @@ html.fp .chars .char-stage { transition: transform 1s .15s var(--ease), opacity 
 .hero-media { background: #1a1420 url(../img/ui/kv-hero.webp) center 30% / cover no-repeat; }
 @media (max-width: 860px) { .hero-media { background-position: 86% 30%; } }
 
+/* ---------- 合作伙伴与平台：卡片自动换行居中，继续加也不用改样式 ---------- */
+.partners { background: radial-gradient(80% 50% at 15% 0%, rgba(143, 211, 106, .25), transparent 70%), linear-gradient(180deg, var(--paper), var(--paper-2)); }
+.partners .sec-head { text-align: center; }
+.partners .eyebrow::after { content: ""; width: 34px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--leaf)); border-radius: 2px; }
+.partner-list { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 32px; }
+.partner-card { display: block; border-radius: 14px; transition: transform .3s var(--ease), filter .3s; filter: drop-shadow(0 10px 20px rgba(40, 60, 20, .2)); }
+.partner-card:hover, .partner-card:focus-visible { transform: translateY(-4px); filter: drop-shadow(0 16px 26px rgba(40, 60, 20, .3)); }
+.partner-card img { width: auto; height: 96px; }
+@media (max-width: 860px) { .partner-card img { width: 300px; height: auto; } }
+
 /* ---------- 日文导航：文字比中文长，窄窗口分档收紧，始终保持一行 ---------- */
 @media (min-width: 861px) {
   .nav:lang(ja) :is(.nav-brand span, .nav-links a, .share-btn, .btn-steam) { white-space: nowrap; }
   .nav:lang(ja) :is(.nav-brand, .nav-links, .nav-tools, .nav-tools > *) { flex-shrink: 0; }
 }
-@media (min-width: 861px) and (max-width: 1360px) {
+@media (min-width: 861px) and (max-width: 1470px) {
   .nav:lang(ja) { gap: 20px; }
   .nav:lang(ja) .nav-links { margin-left: 0; }
   .nav:lang(ja) .nav-links a { padding: 8px 10px; letter-spacing: .02em; }
   .nav:lang(ja) .share-btn { width: 38px; padding: 0; justify-content: center; }
   .nav:lang(ja) .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (min-width: 861px) and (max-width: 1190px) {
+@media (min-width: 861px) and (max-width: 1300px) {
   .nav:lang(ja) .nav-brand span { display: none; }
 }
-@media (min-width: 861px) and (max-width: 1040px) {
+@media (min-width: 861px) and (max-width: 1150px) {
   .nav:lang(ja) { gap: 14px; padding: 0 20px; }
   .nav:lang(ja) .nav-links { gap: 2px; }
   .nav:lang(ja) .nav-links a { padding: 8px 7px; font-size: .88rem; letter-spacing: 0; }
   .nav:lang(ja) .nav-tools { gap: 10px; }
 }
-@media (min-width: 861px) and (max-width: 930px) {
+@media (min-width: 861px) and (max-width: 1040px) {
   .nav:lang(ja) .btn-steam { width: 38px; padding: 0; justify-content: center; }
   .nav:lang(ja) .btn-steam span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
@@ -861,19 +871,34 @@ html.fp .chars .char-stage { transition: transform 1s .15s var(--ease), opacity 
   .nav:lang(en) :is(.nav-brand span, .nav-links a, .share-btn, .btn-steam) { white-space: nowrap; }
   .nav:lang(en) :is(.nav-brand, .nav-links, .nav-tools, .nav-tools > *) { flex-shrink: 0; }
 }
-@media (min-width: 861px) and (max-width: 1300px) {
+@media (min-width: 861px) and (max-width: 1400px) {
   .nav:lang(en) { gap: 20px; }
   .nav:lang(en) .nav-links { margin-left: 0; }
   .nav:lang(en) .nav-links a { padding: 8px 10px; letter-spacing: .02em; }
   .nav:lang(en) .share-btn { width: 38px; padding: 0; justify-content: center; }
   .nav:lang(en) .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (min-width: 861px) and (max-width: 1150px) {
+@media (min-width: 861px) and (max-width: 1250px) {
   .nav:lang(en) .nav-brand span { display: none; }
 }
-@media (min-width: 861px) and (max-width: 960px) {
+@media (min-width: 861px) and (max-width: 1060px) {
   .nav:lang(en) { gap: 14px; padding: 0 20px; }
   .nav:lang(en) .nav-links { gap: 2px; }
   .nav:lang(en) .nav-links a { padding: 8px 7px; font-size: .88rem; letter-spacing: 0; }
   .nav:lang(en) .nav-tools { gap: 10px; }
+}
+
+/* ---------- 中文导航：窄窗口收紧，保持一行 ---------- */
+@media (min-width: 861px) {
+  .nav:lang(zh) :is(.nav-brand span, .nav-links a, .share-btn, .btn-steam) { white-space: nowrap; }
+  .nav:lang(zh) :is(.nav-brand, .nav-links, .nav-tools, .nav-tools > *) { flex-shrink: 0; }
+}
+@media (min-width: 861px) and (max-width: 1140px) {
+  .nav:lang(zh) { gap: 16px; }
+  .nav:lang(zh) .nav-links { margin-left: 0; gap: 2px; }
+  .nav:lang(zh) .share-btn { width: 38px; padding: 0; justify-content: center; }
+  .nav:lang(zh) .share-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 861px) and (max-width: 940px) {
+  .nav:lang(zh) .nav-brand span { display: none; }
 }
